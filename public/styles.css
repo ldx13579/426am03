@@ -8,7 +8,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   background-color: #f5f5f5;
   height: 100vh;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 .hidden {
@@ -154,6 +154,7 @@ body {
   padding: 12px 16px;
   border-radius: 18px;
   word-wrap: break-word;
+  word-break: break-all;
   line-height: 1.4;
 }
 
@@ -275,8 +276,13 @@ body {
 .user-avatar {
   width: 36px;
   height: 36px;
+  min-width: 36px;
+  min-height: 36px;
   border-radius: 50%;
   background-color: #4a90d9;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   color: white;
   display: flex;
   align-items: center;
@@ -284,6 +290,8 @@ body {
   font-size: 16px;
   font-weight: bold;
   margin-right: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 .user-name {
@@ -295,17 +303,18 @@ body {
 @media (max-width: 768px) {
   #chat-container {
     grid-template-columns: 1fr;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 3fr 1fr;
     padding: 10px;
     gap: 10px;
+    height: 100vh;
   }
 
   .chat-main {
-    height: 70vh;
+    min-height: 0;
   }
 
   .users-sidebar {
-    height: 25vh;
+    min-height: 0;
   }
 
   .message {
